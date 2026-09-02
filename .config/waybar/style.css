@@ -1,0 +1,64 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+.modules-left, .modules-center, .modules-right {
+    background: #1e1e2e;
+    border-radius: 12px;
+    margin: 6px 4px;
+    padding: 0 6px;
+    border: 2px solid #313244;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 4px 2px;
+    color: #6c7086;
+    background: transparent;
+    border-radius: 8px;
+}
+
+#workspaces button.active {
+    color: #1e1e2e;
+    background: #cba6f7;
+}
+
+#workspaces button:hover {
+    background: #313244;
+    color: #cdd6f4;
+}
+
+#window {
+    color: #cdd6f4;
+    padding: 0 12px;
+}
+
+#clock, #cpu, #memory, #temperature, #network,
+#pulseaudio, #tray, #custom-power, #idle_inhibitor,
+#power-profiles-daemon {
+    padding: 0 10px;
+    margin: 4px 2px;
+    border-radius: 8px;
+    background: #313244;
+}
+
+#clock            { color: #cba6f7; }
+#cpu              { color: #a6e3a1; }
+#memory           { color: #f9e2af; }
+#temperature      { color: #fab387; }
+#network          { color: #89dceb; }
+#pulseaudio       { color: #89b4fa; }
+#idle_inhibitor   { color: #f5c2e7; }
+#custom-power     { color: #f38ba8; }
+
+#temperature.critical { color: #1e1e2e; background: #f38ba8; }
+#pulseaudio.muted     { color: #6c7086; }

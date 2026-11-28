@@ -1,0 +1,60 @@
+# dunst — Catppuccin Mocha, matched to waybar/hyprland borders
+[global]
+    monitor = 0
+    follow = mouse
+    origin = top-right
+    offset = (10, 54)
+    width = 360
+    height = (0, 200)
+    notification_limit = 5
+    gap_size = 8
+
+    padding = 12
+    horizontal_padding = 14
+    text_icon_padding = 12
+    frame_width = 2
+    corner_radius = 10
+    separator_height = 2
+    separator_color = frame
+
+    font = JetBrainsMono Nerd Font 10
+    markup = full
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    vertical_alignment = center
+    ellipsize = middle
+    show_age_threshold = 60
+    stack_duplicates = true
+    show_indicators = yes
+
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 40
+    enable_recursive_icon_lookup = true
+
+    progress_bar = true
+    progress_bar_corner_radius = 4
+    highlight = "#cba6f7"
+
+    mouse_left_click = do_action, close_current
+    mouse_middle_click = close_all
+    mouse_right_click = close_current
+
+[urgency_low]
+    background = "#1e1e2ee6"
+    foreground = "#a6adc8"
+    frame_color = "#45475a"
+    timeout = 4
+
+[urgency_normal]
+    background = "#1e1e2ee6"
+    foreground = "#cdd6f4"
+    frame_color = "#cba6f7"
+    timeout = 6
+
+[urgency_critical]
+    background = "#1e1e2ee6"
+    foreground = "#cdd6f4"
+    frame_color = "#f38ba8"
+    highlight = "#f38ba8"
+    timeout = 0

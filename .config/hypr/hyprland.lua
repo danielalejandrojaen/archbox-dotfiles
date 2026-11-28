@@ -2,7 +2,8 @@
 -- Framework 13 Pro version: single laptop screen, Intel graphics
 
 ---- MONITOR ----
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+-- HDR/wide color disabled on purpose: it glitched in 8-bit mode. Alternative: bitdepth = 10 (may break screen capture).
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", supports_wide_color = -1, supports_wide_color = -1 })
 
 ---- ENVIRONMENT ----
 hl.env("XCURSOR_SIZE", "24")
@@ -10,12 +11,13 @@ hl.env("XDG_SESSION_TYPE", "wayland")
 
 ---- AUTOSTART ----
 hl.on("hyprland.start", function()
+    hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
     hl.exec_cmd("waybar")
     hl.exec_cmd("/usr/lib/xdg-desktop-portal-hyprland")
     hl.exec_cmd("dunst")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
-    hl.exec_cmd('mpvpaper -p -n 300 -o "no-audio loop-file loop-playlist shuffle" eDP-1 ~/Pictures/wallpapers/anime')
+    hl.exec_cmd('mpvpaper -p -n 120 -o "no-audio loop-file loop-playlist shuffle panscan=1.0" eDP-1 ~/Pictures/wallpapers/anime')
     hl.exec_cmd("sleep 3 && ~/.config/hypr/scripts/dashboard.sh")
 end)
 
@@ -104,9 +106,16 @@ hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl s 5%+"),        
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl s 5%-"),                            { locked = true, repeating = true })
 
 ---- DASHBOARD WINDOW RULES (workspace 1) ----
-hl.window_rule({ name = "dash-all", match = { class = "^(dash-.*)$" }, workspace = "1", opacity = "0.85", float = true })
-hl.window_rule({ name = "dash-fetch",  match = { class = "^(dash-fetch)$" },  size = "700 480", move = "40 60" })
-hl.window_rule({ name = "dash-matrix", match = { class = "^(dash-matrix)$" }, size = "130 480", move = "780 60" })
-hl.window_rule({ name = "dash-btop",   match = { class = "^(dash-btop)$" },   size = "900 620", move = "960 60" })
-hl.window_rule({ name = "dash-anim",   match = { class = "^(dash-anim)$" },   size = "860 420", move = "40 580" })
-hl.window_rule({ name = "dash-cava",   match = { class = "^(dash-cava)$" },   size = "900 340", move = "960 720" })
+hl.window_rule({ name = "dash-all", match = { class = "^(dash-.*)$" }, workspace = "1", opacity = "0.85", float = true, suppress_event = "maximize" })
+
+
+hl.config({
+    misc = {
+        force_default_wallpaper = 0,
+        disable_hyprland_logo   = true,
+    },
+})
+hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
+
+-- ignore maximize requests from apps so new windows always tile
+hl.window_rule({ name = "suppress-maximize-events", match = { class = ".*" }, suppress_event = "maximize" })
